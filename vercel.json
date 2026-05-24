@@ -1,0 +1,8 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/api/price-history", "destination": "/api/price-history" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
+}
