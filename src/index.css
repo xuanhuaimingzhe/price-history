@@ -1,0 +1,198 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f5f5f5;
+  color: #333;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+#root { min-height: 100dvh; }
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 16px 24px;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  padding: 20px 0 16px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  background: #f5f5f5;
+  z-index: 10;
+}
+
+.header h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.header p {
+  font-size: 13px;
+  color: #999;
+  margin-top: 4px;
+}
+
+.search-section {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.search-section label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.input-row input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  color: #333;
+  background: #fafafa;
+  transition: border-color 0.2s;
+}
+
+.input-row input:focus {
+  border-color: #ff6b35;
+  background: #fff;
+}
+
+.btn-query {
+  padding: 12px 20px;
+  background: #ff6b35;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.btn-query:active { background: #e55a2b; }
+.btn-query:disabled { background: #ccc; cursor: not-allowed; }
+
+.error-bar {
+  background: #fff0f0;
+  color: #e74c3c;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.result-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  flex: 1;
+}
+
+.product-info {
+  padding: 16px;
+  border-bottom: 1px solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.product-info .platform-tag {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.platform-tag.taobao { background: #fff0e6; color: #ff6b35; }
+.platform-tag.tmall { background: #ffe6e6; color: #e74c3c; }
+.platform-tag.jd { background: #e6f0ff; color: #4a90d9; }
+.platform-tag.pinduoduo { background: #ffe6f0; color: #e74c8c; }
+
+.price-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  padding: 16px;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 10px 4px;
+  background: #f8f8f8;
+  border-radius: 8px;
+}
+
+.stat-label { font-size: 11px; color: #999; margin-bottom: 2px; }
+.stat-value { font-size: 18px; font-weight: 700; color: #333; }
+.stat-value.low { color: #27ae60; }
+.stat-value.high { color: #e74c3c; }
+
+.chart-section { padding: 0 8px 16px; }
+
+.chart-section canvas {
+  width: 100%;
+  height: 220px;
+  display: block;
+}
+
+.advice-section {
+  padding: 0 16px 16px;
+}
+
+.advice-bar {
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.advice-bar.good { background: #eafaf1; color: #27ae60; }
+.advice-bar.normal { background: #fef9e7; color: #f39c12; }
+.advice-bar.bad { background: #fdedec; color: #e74c3c; }
+
+.footer {
+  margin-top: auto;
+  padding-top: 16px;
+  text-align: center;
+  font-size: 11px;
+  color: #bbb;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #f0f0f0;
+  border-top-color: #ff6b35;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 40px auto;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
