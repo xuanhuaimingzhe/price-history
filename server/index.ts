@@ -4,6 +4,7 @@ import cors from 'cors';
 import { existsSync } from 'fs';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
+import { addWatch, removeWatch, getWatches, writeWatches, type WatchItem } from './store';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -183,6 +184,66 @@ function generateMockData(): PriceHistoryData {
     highestDate: history[prices.indexOf(highestPrice)].date,
   };
 }
+
+// ===== 关注列表 API =====
+
+app.get('/api/watches', (_req, res) => {
+  const watches = getWatches();
+  res.json(watches);
+});
+
+app.post('/api/watches', (req, res) => {
+  const { platform, productId, url, targetPrice, pushSubscription } = req.body;
+  if (!platform || !productId || !url || !targetPrice) {
+    return res.status(400).json({ error: '缺少必要参数' });
+  }
+  const item = addWatch({ platform, productId, url, targetPrice, pushSubscription });
+  res.json(item);
+});
+
+app.delete('/api/watches/:id', (req, res) => {
+  removeWatch(req.params.id);
+  res.json({ success: true });
+});
+
+// 手动触发价格检查
+app.post('/api/check-watches', async (_req, res) => {
+  const result = await checkAllWatches();
+  res.json(result);
+});
+
+// ===== 定时价格检查 =====
+
+async function checkAllWatches() {
+  const watches = getWatches();
+  const results: { id: string; dropped: boolean; currentPrice: number }[] = [];
+
+  for (const watch of watches) {
+    try {
+      const data = await fetchPriceFromManmanbuy(watch.platform, watch.productId, watch.url);
+      const currentPrice = data.currentPrice;
+      watch.lastPrice = currentPrice;
+      watch.lastCheckAt = new Date().toISOString();
+      results.push({
+        id: watch.id,
+        dropped: currentPrice <= watch.targetPrice,
+        currentPrice,
+      });
+    } catch {
+      results.push({ id: watch.id, dropped: false, currentPrice: watch.lastPrice || 0 });
+    }
+  }
+
+  writeWatches(watches);
+  return { checkedAt: new Date().toISOString(), results };
+}
+
+// 每6小时自动检查
+const CHECK_INTERVAL = 6 * 60 * 60 * 1000;
+setInterval(() => {
+  console.log('定时价格检查...');
+  checkAllWatches().then((r) => console.log(`检查完成: ${r.results.length} 个商品`));
+}, CHECK_INTERVAL);
 
 app.listen(PORT, () => {
   console.log(`价格历史 API 服务运行在 http://localhost:${PORT}`);
