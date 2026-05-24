@@ -3,6 +3,14 @@
   "outputDirectory": "dist",
   "rewrites": [
     { "source": "/api/price-history", "destination": "/api/price-history" },
+    { "source": "/api/watches", "destination": "/api/watches" },
+    { "source": "/api/check-watches", "destination": "/api/check-watches" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ],
+  "crons": [
+    {
+      "path": "/api/check-watches",
+      "schedule": "0 */6 * * *"
+    }
   ]
 }
